@@ -1,0 +1,55 @@
+# Assumes your project supplies tools/sim.gd. Adapt the gates before use.
+# A settings file for a Godot 4 project (GDScript, project in game/).
+# Copy it to the project root as agent-workflow.toml and change the values.
+[project]
+name = "samplegame"
+main_branch = "master"
+
+[slots]
+dir = "../samplegame-slots"
+build = [1]
+docs = [2, 3]
+max_builds = 1
+generated = ["game/.godot/"]
+
+[paths]
+state = "docs/PROJECT_STATE.md"
+backlog = "tasks/BACKLOG.md"
+tasks = "tasks"
+lessons = "docs/LESSONS.md"
+runs = ".agents"
+
+[units]
+pattern = "game/systems/{unit}"
+
+[protected]
+files = ["game/project.godot"]
+dirs = ["game/addons"]
+goldens = ["**/goldens/**"]
+
+[tests]
+files = ["**/test_*.gd"]
+case = '^\s*func test_'
+assert = '\bassert'
+skip = ''
+
+[checks]
+docsig = false
+min_free_gb = 3
+
+[[gate]]
+name = "import"
+run = "godot --headless --path game --import"
+timeout = 600
+
+[[gate]]
+name = "parse"
+run = "godot --headless --path game --check-only --script {files}"
+when = ["**/*.gd"]
+timeout = 300
+
+[[gate]]
+name = "sim"
+run = "godot --headless --path game --script res://tools/sim.gd"
+when = ["**/*.gd"]
+timeout = 600

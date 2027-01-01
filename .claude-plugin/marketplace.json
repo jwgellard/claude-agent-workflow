@@ -1,0 +1,8 @@
+{
+  "name": "agent-workflow",
+  "description": "A manager-and-workers way of building software with Claude Code and OpenCode.",
+  "owner": { "name": "jwgellard" },
+  "plugins": [
+    { "name": "agent-workflow", "source": "./", "description": "Manager-and-workers build workflow for any project." }
+  ]
+}

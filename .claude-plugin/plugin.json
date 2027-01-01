@@ -1,0 +1,6 @@
+{
+  "name": "agent-workflow",
+  "version": "0.2.0",
+  "description": "Manager-and-workers build workflow: brief, dispatch, verify, review, hand over. One settings file per project.",
+  "author": { "name": "jwgellard" }
+}
